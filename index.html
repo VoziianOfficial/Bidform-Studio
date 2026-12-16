@@ -13,7 +13,7 @@
     <script defer src="config/config.js"></script>
     <script defer src="js/site.js"></script>
   </head>
-  <body data-page="Home">
+  <body data-page-key="home" data-page="Home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap head">
@@ -46,7 +46,7 @@
       <div class="menu-content">
         <div class="menu-navigation">
           <div class="menu-main">
-            <p class="menu-label">Explore Bidform</p>
+            <p class="menu-label">Explore <span data-name>Bidform</span></p>
             <div class="menu-links">
               <a data-link="home" href="index.html">
                 <svg class="menu-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/icons/navigation.svg#home"></use></svg>
@@ -871,6 +871,7 @@
         <div class="contact">
           <form method="post" action="contact.php">
             <h3 class="brief-heading wide">Project brief</h3>
+            <div hidden aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <label
               >Your name<input
                 name="name"

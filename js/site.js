@@ -9,12 +9,16 @@ function fill(selector, value) {
     node.textContent = value;
   });
 }
-document.title = document.body.dataset.page + " | " + config.tabName;
+const page = config.pages?.[document.body.dataset.pageKey] || {};
+document.title = (page.title || document.body.dataset.page) + " | " + config.tabName;
+const description = one('meta[name="description"]');
+if (description) description.content = page.description ?? config.description ?? description.content;
 one('link[rel="icon"]').href = config.favicon;
 all("[data-logo]").forEach((image) => {
   image.src = config.logo;
 });
 fill("[data-name]", config.name);
+fill("[data-cookie-key]", config.cookieStorageKey || "site-policy-v1");
 fill("[data-year]", new Date().getFullYear());
 fill("[data-footer]", config.footer);
 fill("[data-disclaimer]", config.disclaimer);
@@ -103,7 +107,7 @@ window.addEventListener("pageshow", (event) => {
   if (event.persisted && !menu.hidden) setMenu(false);
 });
 const cookie = one(".cookie");
-const key = "bidform-policy-v1";
+const key = config.cookieStorageKey || "site-policy-v1";
 try {
   cookie.hidden = localStorage.getItem(key) === "acknowledged";
 } catch {
@@ -187,9 +191,11 @@ if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = one('button[type="submit"]', form);
+    if (button.disabled || !form.reportValidity()) return;
     const status = one(".status", form);
     button.disabled = true;
-    status.textContent = "Sending your brief…";
+    form.setAttribute("aria-busy", "true");
+    status.textContent = config.form.pending;
     try {
       const response = await fetch(form.action, {
         method: "POST",
@@ -206,11 +212,15 @@ if (form) {
       if (!response.ok || data.ok !== true) throw new Error(data.error || "");
       status.textContent = config.form.success;
       form.reset();
-    } catch (error) {
-      status.textContent =
-        "Your brief could not be sent. Your details are still here. Please try again later.";
+    } catch {
+      status.textContent = config.form.error + " ";
+      const emailLink = document.createElement("a");
+      emailLink.href = "mailto:" + config.email;
+      emailLink.textContent = config.email;
+      status.append(emailLink);
     } finally {
       button.disabled = false;
+      form.removeAttribute("aria-busy");
     }
   });
 }

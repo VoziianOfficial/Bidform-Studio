@@ -1,12 +1,23 @@
 window.siteConfig = {
   "name": "Bidform",
   "tabName": "Bidform Studio",
+  "description": "Campaign strategy, creative and measurement for Google and Meta advertising.",
   "logo": "assets/bidform-mark.webp",
   "favicon": "assets/bidform-mark.webp",
   "email": "studio@bidform.example",
   "address": "",
   "footer": "Independent paid media studio.",
   "disclaimer": "Independent agency. Google, Meta and their product names are trademarks of their respective owners. No platform affiliation or endorsement is implied.",
+  "cookieStorageKey": "bidform-policy-v1",
+  "pages": {
+    "home": { "title": "Home" },
+    "googleAds": { "title": "Google Ads" },
+    "metaAds": { "title": "Meta Ads" },
+    "measurement": { "title": "Measurement" },
+    "privacy": { "title": "Privacy Policy" },
+    "terms": { "title": "Terms & Conditions" },
+    "cookies": { "title": "Cookie Policy" }
+  },
   "links": {
     "home": "index.html",
     "services": "index.html#services",
@@ -31,6 +42,8 @@ window.siteConfig = {
     "endpoint": "contact.php",
     "subject": "New campaign brief",
     "success": "Thank you! We have successfully received your request. Our team will review your information and get back to you shortly.",
+    "pending": "Sending your brief…",
+    "error": "Your brief could not be sent. Your details are still here. Please try again later or email us directly.",
     "services": [
       "Google Ads",
       "Meta Ads",
