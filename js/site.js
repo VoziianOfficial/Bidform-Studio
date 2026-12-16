@@ -38,41 +38,66 @@ all("[data-link]").forEach((link) => {
 });
 const menu = one("#menu");
 const toggle = one(".burger");
-const compactNav = window.matchMedia("(max-width: 1180px), (hover: none) and (pointer: coarse)");
 const header = one("header");
+const menuLinks = all(".menu-links a, .menu-service-link", menu);
+function updateMenuCurrent() {
+  const normalizePath = (path) => path.replace(/\/index\.html$/, "/");
+  for (const link of menuLinks) {
+    const destination = new URL(link.href);
+    const current = destination.origin === location.origin &&
+      normalizePath(destination.pathname) === normalizePath(location.pathname) &&
+      destination.hash === location.hash;
+    if (current) link.setAttribute("aria-current", destination.hash ? "location" : "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+updateMenuCurrent();
+window.addEventListener("hashchange", updateMenuCurrent);
+let menuScrollY = 0;
 function setMenu(open, restoreFocus = false) {
+  if (open === !menu.hidden) return;
+  if (open) {
+    menuScrollY = window.scrollY;
+    document.body.style.setProperty("--menu-scroll-top", `${-menuScrollY}px`);
+    updateMenuCurrent();
+  }
   menu.hidden = !open;
   document.body.classList.toggle("menu-open", open);
   toggle.setAttribute("aria-expanded", String(open));
   toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  for (const node of [one("main"), one("footer"), one(".cookie"), one(".brand", header), one(".header-cta", header), one(".skip")]) {
+  for (const node of [one("main"), one("footer"), one(".cookie"), one(".desktop", header), one(".header-cta", header), one(".skip")]) {
     if (node) node.inert = open;
   }
   if (open) {
-    for (const image of all("img", menu)) image.loading = "eager";
+    menu.scrollTop = 0;
     one("a", menu).focus({ preventScroll: true });
   }
-  else if (restoreFocus) toggle.focus({ preventScroll: true });
+  else {
+    document.body.style.removeProperty("--menu-scroll-top");
+    window.scrollTo({ top: menuScrollY, behavior: "instant" });
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
 }
 toggle.addEventListener("click", () => setMenu(menu.hidden, !menu.hidden));
 menu.addEventListener("click", (event) => {
   if (event.target.closest("a")) setMenu(false, true);
 });
+one(".brand", header).addEventListener("click", () => {
+  if (!menu.hidden) setMenu(false);
+});
 window.addEventListener("keydown", (event) => {
   if (menu.hidden) return;
   if (event.key === "Escape") setMenu(false, true);
   if (event.key !== "Tab") return;
-  const last = menu.querySelector(".menu-links a:last-child");
-  if (event.shiftKey && document.activeElement === toggle) {
+  const first = one(".brand", header);
+  const last = all("a[href]", menu).filter((link) => link.getClientRects().length).at(-1);
+  if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
     last.focus();
   } else if (!event.shiftKey && document.activeElement === last) {
     event.preventDefault();
-    toggle.focus();
+    first.focus();
   }
-});
-compactNav.addEventListener("change", () => {
-  if (!compactNav.matches && !menu.hidden) setMenu(false);
 });
 window.addEventListener("pageshow", (event) => {
   if (event.persisted && !menu.hidden) setMenu(false);
@@ -297,8 +322,10 @@ if (gallery) {
 }
 const cube = one(".cube");
 if (cube) {
-  const sizeCube = () =>
+  const sizeCube = () => {
     cube.style.setProperty("--depth", cube.offsetWidth / 2 + "px");
+    cube.style.setProperty("--half-height", cube.offsetHeight / 2 + "px");
+  };
   new ResizeObserver(sizeCube).observe(cube);
   sizeCube();
   const prepareCube = new IntersectionObserver(([entry]) => {
@@ -393,33 +420,72 @@ all("main h1, main h2").forEach((heading) => {
 });
 all(".accordion details").forEach((details) => {
   const summary = one("summary", details);
+  const content = document.createElement("div");
+  content.className = "accordion-content";
+  content.append(...Array.from(details.childNodes).filter((node) => node !== summary));
+  details.append(content);
   let motion;
+  let contentMotion;
   let expanding = details.open;
+  content.inert = !expanding;
+  function finish() {
+    details.open = expanding;
+    motion?.cancel();
+    contentMotion?.cancel();
+    motion = contentMotion = undefined;
+    details.classList.remove("is-closing");
+    content.inert = !expanding;
+  }
   summary.addEventListener("click", (event) => {
     if (reduced.matches || typeof details.animate !== "function") {
-      motion?.cancel();
-      motion = undefined;
+      if (motion) finish();
       return;
     }
     event.preventDefault();
-    const from = details.getBoundingClientRect().height;
     expanding = !(motion ? expanding : details.open);
-    motion?.cancel();
+    details.classList.toggle("is-closing", !expanding);
+    content.inert = !expanding;
+    if (motion) {
+      motion.reverse();
+      contentMotion.reverse();
+      return;
+    }
     details.open = true;
     const borderHeight = details.offsetHeight - details.clientHeight;
-    const to = expanding
-      ? details.getBoundingClientRect().height
-      : summary.getBoundingClientRect().height + borderHeight;
-    const transition = details.animate(
-      [{ height: from + "px" }, { height: to + "px" }],
-      { duration: 300, easing: "cubic-bezier(.22,.75,.22,1)" },
-    );
-    motion = transition;
-    transition.onfinish = () => {
-      if (motion !== transition) return;
-      details.open = expanding;
-      motion = undefined;
+    const closedHeight = summary.getBoundingClientRect().height + borderHeight;
+    const openHeight = details.getBoundingClientRect().height;
+    const timing = {
+      duration: 460,
+      easing: "cubic-bezier(.4,0,.2,1)",
+      fill: "both",
     };
+    motion = details.animate(
+      [{ height: closedHeight + "px" }, { height: openHeight + "px" }],
+      timing,
+    );
+    contentMotion = content.animate(
+      [{ opacity: 0, transform: "translateY(-5px)" }, { opacity: 1, transform: "translateY(0)" }],
+      timing,
+    );
+    if (!expanding) {
+      for (const animation of [motion, contentMotion]) {
+        animation.pause();
+        animation.currentTime = timing.duration;
+        animation.reverse();
+      }
+    }
+    const heightAnimation = motion;
+    heightAnimation.onfinish = () => {
+      if (motion === heightAnimation) finish();
+    };
+  });
+  details.addEventListener("toggle", () => {
+    if (motion) return;
+    expanding = details.open;
+    content.inert = !expanding;
+  });
+  reduced.addEventListener("change", () => {
+    if (reduced.matches && motion) finish();
   });
 });
 const compareControl = one(".review-stage input");
