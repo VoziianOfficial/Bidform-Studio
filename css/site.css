@@ -3305,54 +3305,6 @@ main {
   color: #171126;
 }
 
-#team .studio-panel {
-  background: #f2efe7;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-#team .intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: center;
-}
-#team .intro p { max-width: 46ch; }
-.role-grid {
-  max-width: 900px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 28px);
-}
-.role-card {
-  --frame: #c9c0fc;
-  padding: clamp(8px, 1vw, 16px);
-  border: 1.5px solid var(--ink);
-  background: var(--frame);
-  box-shadow: 3px 4px var(--ink);
-  border-radius: 4px 7px 5px 3px;
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-.role-card:nth-child(2) { --frame: #ff9569; }
-.role-card:nth-child(3) { --frame: #dffd83; }
-.role-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.24;
-  object-fit: cover;
-  object-position: center 17%;
-  border: 1px solid var(--ink);
-  background: #fffaf0;
-  transition: transform .3s ease;
-}
-.role-card h3 { margin: 10px 0 3px; font-size: clamp(19px, 1.65vw, 27px); }
-.role-card p { margin: 0; font-size: 14px; line-height: 1.3; font-style: italic; }
-.role-card:hover { transform: translateY(-4px) rotate(-.7deg); box-shadow: 5px 7px var(--ink); }
-.role-card:hover img { transform: rotate(.5deg); }
 .process-heading, .next-heading {
   display: flex;
   align-items: center;
@@ -3410,10 +3362,6 @@ main {
 @keyframes review-nod { 45% { transform: rotate(-6deg) translateY(-3px); } }
 @keyframes review-stroke { 35% { transform: translate(4px,-2px) rotate(4deg); } 70% { transform: translate(1px,1px) rotate(-3deg); } }
 @media (max-width: 680px) {
-  .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .role-card img { height: auto; aspect-ratio: 1; }
-  .role-card h3 { font-size: 18px; }
-  .role-card p { font-size: 13px; }
   .review-bottom { width: 43px; left: 5px; bottom: 7px; }
   .feedback .note-controls { padding-left: 22px; }
   .feedback .intro { display: grid; gap: 6px; }
@@ -3445,41 +3393,11 @@ main {
 .process-layout { margin-top: 12px; }
 .process-corner { width: clamp(52px, 5.5vw, 85px); }
 .process-panel .studio-collage { height: clamp(190px, 19.5vw, 278px); }
-#team .intro {
-  position: relative;
-  padding-inline: clamp(52px, 6vw, 98px);
-  min-height: 65px;
-}
-.team-corner {
-  position: absolute;
-  top: -9px;
-  right: -5px;
-  width: clamp(62px, 7vw, 102px);
-  animation: badge-swing 5s ease-in-out infinite;
-  transform-origin: 60% 15%;
-}
 @keyframes badge-swing {
   30% { transform: rotate(5deg); }
   70% { transform: rotate(-4deg); }
 }
-.role-grid { max-width: 1030px; }
-.role-card { border-radius: 6px 12px 7px 5px; }
-.role-card img { aspect-ratio: 1.45; object-position: center 4%; }
-.role-card:nth-child(3) img { object-position: center 54%; }
 @media (max-width: 680px) {
-  #team .intro { padding: 0; justify-items: start; justify-content: stretch; text-align: left; }
-  #team .intro > :is(h2, p) { padding-right: 56px; }
-  #team .team-corner { top: 26px; }
-  .role-grid { grid-template-columns: 1fr; gap: 9px; }
-  .role-card {
-    display: grid;
-    grid-template-columns: minmax(84px, 36%) 1fr;
-    column-gap: 13px;
-    align-content: center;
-  }
-  .role-card img { grid-row: span 2; height: 85px; aspect-ratio: auto; }
-  .role-card h3 { align-self: end; margin: 0 0 4px; }
-  .role-card p { align-self: start; }
   .process-panel .studio-collage { height: 166px; }
   .next-heading { gap: clamp(12px, 4vw, 26px); }
   .feedback .review-seal { width: 42px; right: 4px; bottom: 6px; }
@@ -3487,31 +3405,9 @@ main {
   .feedback .note-controls button { padding-inline: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feedback .review-seal, .team-corner { animation: none; }
+  .feedback .review-seal { animation: none; }
 }
 
-#team .team-caption {
-  display: block;
-  justify-self: center;
-  white-space: nowrap;
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 650;
-  color: #494436;
-}
-#team .team-thread {
-  position: absolute;
-  bottom: 3px;
-  left: 4px;
-  width: clamp(42px, 5vw, 75px);
-  transform-origin: 28% 80%;
-  animation: thread-tip 5s ease-in-out infinite;
-}
-#team .role-grid { position: relative; }
-#team .studio-panel { padding-bottom: clamp(37px, 3.7vw, 57px); }
-@keyframes thread-tip {
-  45% { transform: rotate(6deg) translateY(-2px); }
-}
 .feedback { padding-block: clamp(16px, 1.7vw, 25px); }
 .feedback .intro { margin-bottom: 12px; }
 .feedback .note-deck { height: clamp(208px, 21vw, 265px); }
@@ -3556,11 +3452,6 @@ main {
 .workbench .sample-copy { border-left: 7px solid var(--bench-accent); }
 .workbench .sample-copy h3 { color: var(--bench-accent); }
 @media (max-width: 680px) {
-  #team .team-caption {
-    justify-self: start;
-    font-size: clamp(10.5px, 3.1vw, 13px);
-  }
-  #team .team-thread { width: 40px; }
   .feedback .note-deck { height: 235px; }
   .next-heading .next-move { margin-block: -5px; }
   .launch-strip { row-gap: 12px; }
@@ -3571,7 +3462,6 @@ main {
   .bench-backdrop { object-position: 70% center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #team .team-thread { animation: none; }
   .bench-backdrop { transition: none; }
 }
 @media (min-width: 1001px) {
@@ -3585,10 +3475,6 @@ main {
   .workbench .bench-heading { max-width: 82%; margin-bottom: 90px; }
 }
 
-#team .role-card img { aspect-ratio: 1.65; }
-#team .team-thread { width: clamp(58px, 7vw, 106px); bottom: 1px; }
-#team .studio-panel { padding-top: clamp(16px, 2vw, 30px); }
-#team .intro { margin-bottom: 15px; }
 #before-after .review-stage { height: clamp(230px, 27vw, 382px); }
 #services { padding-top: clamp(16px, 2vw, 34px); }
 .workbench { padding-block: clamp(14px, 2vw, 32px); }
@@ -3754,8 +3640,6 @@ main {
   .signal-footer .signal-line i { width: 3px; height: 15px; }
   .signal-platforms { flex-direction: column; gap: 10px; }
   .signal-platform { width: 28px; height: 28px; padding: 5px; border-radius: 9px; box-shadow: 1px 2px var(--ink); }
-  #team .role-card img { height: 76px; }
-  #team .team-thread { width: 53px; }
   #before-after .review-stage { height: clamp(182px, 54vw, 265px); }
   .workbench .bench-heading { margin-bottom: 65px; }
   .workbench .sample-copy { min-height: 112px; }
@@ -3934,7 +3818,6 @@ body.menu-open .head .burger { margin-left: auto; }
   --menu-icon-edge: #d4e4b2;
   --menu-icon-tilt: 3deg;
 }
-.menu-links a[data-link="team"],
 .menu-links a[data-link="reviews"] {
   --menu-icon-ink: #4c65b8;
   --menu-icon-paper: #eaf0ff;

@@ -22,7 +22,6 @@ window.siteConfig = {
     "home": "index.html",
     "services": "index.html#services",
     "about": "index.html#about",
-    "team": "index.html#team",
     "reviews": "index.html#reviews",
     "pricing": "index.html#pricing",
     "contact": "index.html#contact",
