@@ -7,7 +7,7 @@ window.siteConfig = {
   "email": "studio@bidform.example",
   "address": "",
   "footer": "Independent paid media studio.",
-  "disclaimer": "Independent agency. Google, Meta and their product names are trademarks of their respective owners. No platform affiliation or endorsement is implied.",
+  "disclaimer": "Independent agency. Google, Meta and their product names and marks belong to their respective owners. No affiliation or endorsement is implied. Campaign results are not guaranteed.",
   "cookieStorageKey": "bidform-policy-v1",
   "pages": {
     "home": { "title": "Home" },
@@ -36,12 +36,12 @@ window.siteConfig = {
   },
   "collaboration": {
     "title": "Advertise & Collaborate",
-    "text": "We are always open to new opportunities, high-impact collaborations, and tailored business partnerships. Whether you want to advertise your brand to our audience, launch a joint project, or book our professional services, we are ready to bring your ideas to life. Every business is unique, and we don't believe in one-size-fits-all solutions. Please reach out to us using the contact form below, tell us a bit about your goals, and our team will get back to you with an exclusive, custom-tailored proposal designed strictly for your budget and objectives. Let’s build something great together."
+    "text": "Tell us about your campaign, creative or measurement needs, or a proposed collaboration. We review your goals, available assets and budget before discussing a suitable scope. Sending a brief does not book services, authorise account changes or commit you to payment. Fees, advertising spend, third-party costs and any ongoing arrangements must be agreed in writing before work begins. Please keep passwords, payment details and customer records out of the form. The Privacy Policy explains how enquiry information is handled."
   },
   "form": {
     "endpoint": "contact.php",
     "subject": "New campaign brief",
-    "success": "Thank you! We have successfully received your request. Our team will review your information and get back to you shortly.",
+    "success": "Thank you. Your brief was accepted for email delivery. This is not a project booking or confirmation that the message has been reviewed.",
     "pending": "Sending your brief…",
     "error": "Your brief could not be sent. Your details are still here. Please try again later or email us directly.",
     "services": [
